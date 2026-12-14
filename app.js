@@ -1,18 +1,42 @@
 const experience = [
   {
-    company: "JPMorgan",
-    title: "Software Engineer (client project)",
-    date: "Oct 2026 – Dec 2026",
-  },
-  {
     company: "Astera Labs",
     title: "AI Solutions Intern",
     date: "Jan 2027 – Present",
   },
   {
+    company: "JPMorgan",
+    title: "Software Engineer (via DS3 Consulting at UCSD)",
+    date: "Oct 2026 – Dec 2026",
+  },
+  {
     company: "PhrasIQ",
     title: "Software Engineering Intern",
     date: "Jul 2026 – Dec 2026",
+  },
+  {
+    company: "Circuit Launch",
+    title: "Full-Stack Engineering Intern",
+    date: "Jun 2026 – Sep 2026",
+  },
+  {
+    company: "Unicage",
+    title: "Blockchain Developer",
+    date: "Jun 2025 – May 2026",
+  },
+  {
+    company: "Santa Clara University",
+    title: "Lead Lab Researcher",
+    date: "Jan 2025 – Jun 2026",
+  },
+  {
+    company: "Elytra Robotics",
+    title: "Software Engineer Intern",
+  },
+  {
+    company: "Berkeley Lab",
+    title: "Data Analyst Intern",
+    date: "Jun 2022 – Aug 2023",
   },
 ];
 
@@ -24,7 +48,7 @@ const projects = [
     url: "https://github.com/v1dit/threadrelay",
   },
   {
-    name: "Signal",
+    name: "Signal Meridian",
     description: "Research prototype for backtesting stock-market signals from search interest and online discussion.",
     stack: "Python · Backtesting",
     url: "https://github.com/v1dit/signal-meridian",
@@ -70,12 +94,6 @@ const projects = [
     description: "Adaptive cyber-defense simulation with reinforcement learning.",
     stack: "Python · RL · Security",
     url: "https://github.com/v1dit/aegis-demo-checkpoints",
-  },
-  {
-    name: "Homora",
-    description: "Experimental agentic application built for the NVIDIA short hackathon.",
-    stack: "TypeScript · AI",
-    url: "https://github.com/v1dit/homora-nvidia-short-hack",
   },
   {
     name: "Sportsbet Portfolio",
@@ -125,7 +143,7 @@ document.querySelector("#experience-list").innerHTML = experience
       <h3 class="role__company">${escapeHtml(role.company)}</h3>
       <div class="role__details">
         <p class="role__title">${escapeHtml(role.title)}</p>
-        <p class="role__date">${escapeHtml(role.date)}</p>
+        ${role.date ? `<p class="role__date">${escapeHtml(role.date)}</p>` : ""}
       </div>
     </article>`)
   .join("");
