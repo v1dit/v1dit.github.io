@@ -42,18 +42,6 @@ const experience = [
 
 const projects = [
   {
-    name: "ThreadRelay",
-    description: "Codex skill that carries active project context into a fresh chat.",
-    stack: "Codex · Skills",
-    url: "https://github.com/v1dit/threadrelay",
-  },
-  {
-    name: "Signal Meridian",
-    description: "Research prototype for backtesting stock-market signals from search interest and online discussion.",
-    stack: "Python · Backtesting",
-    url: "https://github.com/v1dit/signal-meridian",
-  },
-  {
     name: "Ido",
     description: "Universal agent harness for editable 3D design.",
     stack: "Python · Blender · OpenSCAD",
@@ -70,6 +58,18 @@ const projects = [
     description: "Autonomous end-to-end machine learning lab powered by agent swarms.",
     stack: "TypeScript · ML · Multi-agent",
     url: "https://github.com/v1dit/ml-labs",
+  },
+  {
+    name: "ThreadRelay",
+    description: "Codex skill that carries active project context into a fresh chat.",
+    stack: "Codex · Skills",
+    url: "https://github.com/v1dit/threadrelay",
+  },
+  {
+    name: "Signal Meridian",
+    description: "Research prototype for backtesting stock-market signals from search interest and online discussion.",
+    stack: "Python · Backtesting",
+    url: "https://github.com/v1dit/signal-meridian",
   },
   {
     name: "Erevna",
