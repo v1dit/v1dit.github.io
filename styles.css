@@ -78,9 +78,11 @@ a {
 
 .hero {
   position: relative;
-  min-height: 680px;
-  height: 86svh;
-  max-height: 900px;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-block: clamp(24px, 5vh, 56px);
   overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
@@ -105,12 +107,10 @@ a {
 }
 
 .hero__content {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  top: 50%;
-  left: max(24px, calc((100vw - var(--page)) / 2));
+  margin-left: max(24px, calc((100vw - var(--page)) / 2));
   width: min(620px, calc(100vw - 48px));
-  transform: translateY(-50%);
 }
 
 .footer,
@@ -196,14 +196,13 @@ button:focus-visible {
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  transform: rotate(90deg) translateX(100%);
-  transform-origin: right bottom;
+  writing-mode: vertical-rl;
 }
 
 .scroll-note i {
   display: block;
-  width: 52px;
-  height: 1px;
+  width: 1px;
+  height: 52px;
   background: var(--dim);
 }
 
@@ -438,12 +437,6 @@ h3,
     --page: calc(100vw - 36px);
   }
 
-  .hero {
-    min-height: 620px;
-    height: 100svh;
-    max-height: none;
-  }
-
   #canvas {
     top: 4%;
     left: -300px;
@@ -452,7 +445,7 @@ h3,
   }
 
   .hero__content {
-    left: 18px;
+    margin-left: 18px;
     width: calc(100vw - 36px);
   }
 
