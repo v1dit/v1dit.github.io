@@ -113,11 +113,7 @@ a {
   transform: translateY(-50%);
 }
 
-.section__number,
-.meta,
-.summary-meta,
 .footer,
-.award__date,
 .project__stack {
   color: var(--muted);
   font-size: 0.72rem;
@@ -184,7 +180,7 @@ h1 {
 }
 
 a:focus-visible,
-summary:focus-visible {
+button:focus-visible {
   outline: 1px solid var(--ink);
   outline-offset: 5px;
 }
@@ -218,15 +214,8 @@ main,
 }
 
 .section {
-  display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 28px;
   padding: clamp(72px, 10vw, 124px) 0;
   border-bottom: 1px solid var(--line);
-}
-
-.section__number {
-  padding-top: 5px;
 }
 
 h2 {
@@ -237,89 +226,21 @@ h2 {
   line-height: 1;
 }
 
-h3 {
+h3,
+.role__title {
   margin-bottom: 4px;
   font-size: 0.98rem;
   font-weight: 500;
   letter-spacing: -0.025em;
 }
 
-.school-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 30px;
-  align-items: start;
+#school-heading {
+  margin-bottom: clamp(18px, 3vw, 30px);
 }
 
-.school-row p {
+.school-name {
   margin-bottom: 0;
-  color: var(--muted);
-}
-
-.school-row .meta {
-  line-height: 1.7;
-  text-align: right;
-}
-
-.school-involvement {
-  margin-top: 34px;
-  padding-top: 24px;
-  border-top: 1px solid var(--soft-line);
-}
-
-.school-involvement h3 {
-  margin-bottom: 14px;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.school-involvement ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.school-involvement li {
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-}
-
-.school-involvement li span {
-  color: var(--muted);
-}
-
-.involvement-role {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 16px;
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--soft-line);
-}
-
-.involvement-role h4 {
-  margin: 0 0 4px;
-  font-size: 0.98rem;
-  font-weight: 500;
-}
-
-.involvement-role p {
-  margin: 0;
-  color: var(--muted);
-}
-
-.involvement-role .involvement-role__date {
-  color: var(--dim);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-align: right;
-  text-transform: uppercase;
+  font-size: 1rem;
 }
 
 .timeline {
@@ -349,109 +270,106 @@ h3 {
 
 .role__date {
   margin: 5px 0 0;
-  color: var(--dim);
+  color: var(--muted);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.section-heading-row {
+.projects-heading-row {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: clamp(22px, 4vw, 42px);
 }
 
-.count {
-  margin-top: -14px;
-  color: #181817;
-  font-size: clamp(5rem, 15vw, 11rem);
-  font-weight: 500;
-  letter-spacing: -0.12em;
-  line-height: 0.7;
-  user-select: none;
+.projects-heading-row h2 {
+  margin-bottom: 0;
 }
 
-.awards-summary {
-  margin: -28px 0 28px;
-  color: var(--muted);
+.project-controls {
+  display: flex;
+  gap: 8px;
 }
 
-.awards-grid {
+.project-controls button {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--black);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
-.award {
-  position: relative;
-  min-height: 210px;
-  padding: 25px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-  transition: background-color 220ms ease, color 220ms ease;
+.project-controls button[aria-disabled="true"] {
+  color: var(--dim);
+  cursor: default;
 }
 
-.award:hover,
-.award:focus-visible {
+.project-controls button:hover:not([aria-disabled="true"]) {
   background: var(--ink);
   color: var(--black);
-  outline-offset: -1px;
 }
 
-.award__index {
-  display: block;
-  margin-bottom: 45px;
-  color: var(--dim);
-  font-size: 0.72rem;
-}
-
-.award:hover .award__index,
-.award:hover .award__date,
-.award:focus-visible .award__index,
-.award:focus-visible .award__date {
-  color: #54544f;
-}
-
-.award h3 {
-  max-width: 35ch;
-  margin-bottom: 8px;
-}
-
-.award__date {
+.project-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 40%;
+  gap: 14px;
+  overflow-x: auto;
   margin: 0;
+  padding: 0 0 12px;
+  list-style: none;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--dim) var(--black);
+  scrollbar-width: thin;
 }
 
-.award__arrow {
-  position: absolute;
-  right: 22px;
-  bottom: 18px;
-  font-size: 1.2rem;
-  transition: transform 200ms ease;
-}
-
-.award:hover .award__arrow,
-.award:focus-visible .award__arrow {
-  transform: translate(4px, -4px);
-}
-
-.project-list {
-  border-top: 1px solid var(--line);
+.project-track li {
+  min-width: 0;
+  scroll-snap-align: start;
 }
 
 .project {
-  display: grid;
-  grid-template-columns: minmax(150px, 0.38fr) 1fr auto;
-  gap: 24px;
-  align-items: baseline;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--soft-line);
+  --card-padding: clamp(16px, 2.3vw, 25px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  min-height: 168px;
+  padding: var(--card-padding);
+  border: 1px solid var(--line);
+  background: var(--black);
+  overflow-wrap: anywhere;
   text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.project:hover,
+.project:focus-visible {
+  border-color: var(--dim);
+  background: #0d0d0c;
+}
+
+.project:focus-visible {
+  outline-offset: -2px;
 }
 
 .project__name {
-  font-size: 1rem;
+  padding-right: 24px;
+  font-size: clamp(1rem, 2vw, 1.16rem);
+  letter-spacing: -0.035em;
+  line-height: 1.35;
 }
 
 .project__description {
@@ -459,8 +377,16 @@ h3 {
   font-size: 0.84rem;
 }
 
+.project__stack {
+  margin-top: auto;
+  padding-top: 7px;
+}
+
 .project__arrow {
-  color: var(--dim);
+  position: absolute;
+  top: var(--card-padding);
+  right: var(--card-padding);
+  color: var(--muted);
   transition: transform 180ms ease, color 180ms ease;
 }
 
@@ -476,65 +402,10 @@ h3 {
   transform: translate(4px, -4px);
 }
 
-.project-disclosure {
-  margin-top: 52px;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--line);
-}
-
-.project-disclosure summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 19px 0;
-  cursor: pointer;
-  list-style: none;
-}
-
-.project-disclosure summary::-webkit-details-marker {
-  display: none;
-}
-
-.summary-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.summary-meta i {
-  position: relative;
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-}
-
-.summary-meta i::before,
-.summary-meta i::after {
-  position: absolute;
-  top: 8px;
-  left: 2px;
-  width: 14px;
-  height: 1px;
-  content: "";
-  background: var(--muted);
-  transition: transform 180ms ease;
-}
-
-.summary-meta i::after {
-  transform: rotate(90deg);
-}
-
-details[open] .summary-meta i::after {
-  transform: rotate(0deg);
-}
-
-.all-projects {
-  padding-bottom: 8px;
-  border-top: 1px solid var(--line);
-}
-
-.all-projects .project:last-child {
-  border-bottom: 0;
+.projects-caption {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .footer {
@@ -586,73 +457,21 @@ details[open] .summary-meta i::after {
   }
 
   .section {
-    grid-template-columns: 1fr;
-    gap: 24px;
     padding: 70px 0;
-  }
-
-  .section__number {
-    padding: 0;
   }
 
   h2 {
     margin-bottom: 42px;
   }
 
-  .school-row {
-    grid-template-columns: 1fr;
-  }
-
-  .school-row .meta {
-    text-align: left;
-  }
-
-  .involvement-role {
-    grid-template-columns: 1fr;
-  }
-
-  .involvement-role .involvement-role__date {
-    text-align: left;
-  }
-
   .role {
-    grid-template-columns: minmax(125px, 0.75fr) 1fr;
+    grid-template-columns: minmax(94px, 0.75fr) minmax(0, 1fr);
     gap: 16px;
   }
 
-  .awards-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .award {
-    min-height: 180px;
-  }
-
-  .project {
-    grid-template-columns: 1fr auto;
-    gap: 5px 16px;
-  }
-
-  .project__description,
-  .project__stack {
-    grid-column: 1;
-  }
-
-  .project__arrow {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .summary-meta {
-    font-size: 0;
-  }
-
-  .summary-meta #project-count {
-    font-size: 0.72rem;
-  }
-
-  .summary-meta #project-count::after {
-    content: " projects";
+  .project-track {
+    grid-auto-columns: 84%;
+    gap: 12px;
   }
 
   .footer {

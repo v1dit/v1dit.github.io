@@ -1,106 +1,57 @@
 const experience = [
   {
+    company: "JPMorgan",
+    title: "Software Engineer (client project)",
+    date: "Oct 2026 – Dec 2026",
+  },
+  {
+    company: "Astera Labs",
+    title: "AI Solutions Intern",
+    date: "Jan 2027 – Present",
+  },
+  {
     company: "PhrasIQ",
     title: "Software Engineering Intern",
-    date: "Jul 2026 – Present",
-  },
-  {
-    company: "Circuit Launch",
-    title: "Full-Stack Engineering Intern",
-    date: "Jun 2026 – Sep 2026",
-  },
-  {
-    company: "Unicage",
-    title: "Blockchain Developer",
-    date: "Jun 2025 – May 2026",
-  },
-  {
-    company: "Santa Clara University",
-    title: "Lead Lab Researcher",
-    date: "Jan 2025 – Jun 2026",
-  },
-  {
-    company: "Elytra Robotics",
-    title: "Software Engineer Intern",
-  },
-  {
-    company: "Berkeley Lab",
-    title: "Data Analyst Intern",
-    date: "Jun 2022 – Aug 2023",
-  },
-  {
-    company: "San Jose State University",
-    title: "Graduate Research Assistant",
-  },
-];
-
-const awards = [
-  {
-    title: "Anthropic × AWS Hackathon Winner",
-    project: "Ido",
-    date: "Jun 2026",
-    url: "https://github.com/v1dit/ido",
-  },
-  {
-    title: "ML Empowerment Foundation Build Challenge Winner",
-    project: "ML Labs",
-    date: "Jun 2026",
-    url: "https://github.com/v1dit/ml-labs",
-  },
-  {
-    title: "YC × Nozomio Hackathon Track Winner",
-    project: "Kiro",
-    date: "May 2026",
-    url: "https://github.com/kgarg2468/kiro-nozomio-hack",
-  },
-  {
-    title: "2nd Place · AWS Building the Next YC Unicorn",
-    project: "Erevna",
-    date: "Apr 2026",
-    url: "https://github.com/v1dit/erevna",
-  },
-  {
-    title: "OceanHacks Winner",
-    project: "BlueDocs",
-    date: "Feb 2026",
-    url: "https://github.com/shlawgathon/BlueDocs",
-  },
-  {
-    title: "3rd Place · SCU ACM Hackathon",
-    project: "DriveWatch AI",
-    date: "Nov 2024",
-    url: "https://github.com/v1dit/AWS2024",
+    date: "Jul 2026 – Dec 2026",
   },
 ];
 
 const projects = [
   {
+    name: "ThreadRelay",
+    description: "Codex skill that carries active project context into a fresh chat.",
+    stack: "Codex · Skills",
+    url: "https://github.com/v1dit/threadrelay",
+  },
+  {
+    name: "Signal",
+    description: "Research prototype for backtesting stock-market signals from search interest and online discussion.",
+    stack: "Python · Backtesting",
+    url: "https://github.com/v1dit/signal-meridian",
+  },
+  {
     name: "Ido",
     description: "Universal agent harness for editable 3D design.",
     stack: "Python · Blender · OpenSCAD",
     url: "https://github.com/v1dit/ido",
-    featured: true,
   },
   {
     name: "Kiro",
     description: "AI context infrastructure connecting code and organizational knowledge.",
     stack: "Agents · Retrieval · Infrastructure",
     url: "https://github.com/kgarg2468/kiro-nozomio-hack",
-    featured: true,
   },
   {
     name: "ML Labs",
     description: "Autonomous end-to-end machine learning lab powered by agent swarms.",
     stack: "TypeScript · ML · Multi-agent",
     url: "https://github.com/v1dit/ml-labs",
-    featured: true,
   },
   {
     name: "Erevna",
     description: "Autonomous research infrastructure for deep technical investigation.",
     stack: "TypeScript · Research agents",
     url: "https://github.com/v1dit/erevna",
-    featured: true,
   },
   {
     name: "BlueDocs",
@@ -158,12 +109,14 @@ function escapeHtml(value) {
 
 function projectMarkup(project) {
   return `
-    <a class="project reactive-link" href="${project.url}" target="_blank" rel="noreferrer">
-      <span class="project__name">${escapeHtml(project.name)}</span>
-      <span class="project__description">${escapeHtml(project.description)}</span>
-      <span class="project__stack">${escapeHtml(project.stack)}</span>
-      <span class="project__arrow" aria-hidden="true">↗</span>
-    </a>`;
+    <li>
+      <a class="project reactive-link" href="${escapeHtml(project.url)}" target="_blank" rel="noreferrer">
+        <span class="project__name">${escapeHtml(project.name)}</span>
+        <span class="project__description">${escapeHtml(project.description)}</span>
+        <span class="project__stack">${escapeHtml(project.stack)}</span>
+        <span class="project__arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>`;
 }
 
 document.querySelector("#experience-list").innerHTML = experience
@@ -171,29 +124,38 @@ document.querySelector("#experience-list").innerHTML = experience
     <article class="role">
       <h3 class="role__company">${escapeHtml(role.company)}</h3>
       <div class="role__details">
-        <h3 class="role__title">${escapeHtml(role.title)}</h3>
-        ${role.date ? `<p class="role__date">${escapeHtml(role.date)}</p>` : ""}
+        <p class="role__title">${escapeHtml(role.title)}</p>
+        <p class="role__date">${escapeHtml(role.date)}</p>
       </div>
     </article>`)
   .join("");
 
-document.querySelector("#awards-list").innerHTML = awards
-  .map((award, index) => `
-    <a class="award reactive-link" href="${award.url}" target="_blank" rel="noreferrer">
-      <span class="award__index">${String(index + 1).padStart(2, "0")} / ${String(awards.length).padStart(2, "0")}</span>
-      <h3>${escapeHtml(award.title)}</h3>
-      <p class="award__date">${escapeHtml(award.project)} · ${escapeHtml(award.date)}</p>
-      <span class="award__arrow" aria-hidden="true">↗</span>
-    </a>`)
-  .join("");
+const projectTrack = document.querySelector("#project-track");
+const previousProject = document.querySelector("#previous-project");
+const nextProject = document.querySelector("#next-project");
 
-document.querySelector("#featured-projects").innerHTML = projects
-  .filter((project) => project.featured)
-  .map(projectMarkup)
-  .join("");
+projectTrack.innerHTML = projects.map(projectMarkup).join("");
 
-document.querySelector("#all-projects").innerHTML = projects.map(projectMarkup).join("");
-document.querySelector("#project-count").textContent = String(projects.length).padStart(2, "0");
+function updateProjectControls() {
+  const { scrollLeft, clientWidth, scrollWidth } = projectTrack;
+  previousProject.setAttribute("aria-disabled", scrollLeft < 1);
+  nextProject.setAttribute("aria-disabled", scrollWidth - clientWidth - scrollLeft < 1);
+}
+
+function moveProjects(button, direction) {
+  if (button.getAttribute("aria-disabled") === "true") return;
+
+  const [firstCard, secondCard] = projectTrack.children;
+  const cardStep = secondCard.offsetLeft - firstCard.offsetLeft;
+  projectTrack.scrollBy({ left: cardStep * direction });
+}
+
+previousProject.addEventListener("click", () => moveProjects(previousProject, -1));
+nextProject.addEventListener("click", () => moveProjects(nextProject, 1));
+projectTrack.addEventListener("scroll", updateProjectControls, { passive: true });
+window.addEventListener("resize", updateProjectControls);
+updateProjectControls();
+
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
